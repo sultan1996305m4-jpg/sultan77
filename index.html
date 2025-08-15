@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>تطبيق فنادق القطط - تسجيل الدخول</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Splash / Intro -->
+  <div id="splash" class="splash">
+    <div class="splash-inner">
+      <img src="assets/logo.svg" alt="Cat Hotels" class="logo" />
+      <h1 class="brand">Florensa Cats</h1>
+      <p class="tagline">خدمات فندقية وعناية احترافية للقطط</p>
+      <div class="loader" aria-label="loading"></div>
+    </div>
+    <button id="skipBtn" class="skip-btn" aria-label="تخطي">تخطي</button>
+  </div>
+
+  <!-- Login Screen -->
+  <main id="login" class="login hidden" role="main">
+    <header class="hero">
+      <img src="assets/logo.svg" alt="الشعار" class="hero-logo" />
+      <h2>تسجيل الدخول</h2>
+      <p>ادخل رقم جوالك لإرسال رمز التحقق</p>
+    </header>
+
+    <form id="loginForm" class="card" novalidate>
+      <label class="label" for="phone">رقم الجوال</label>
+      <div class="phone-input">
+        <div class="prefix" aria-hidden="true">
+          <span class="flag" title="Saudi Arabia" aria-hidden="true">
+            <!-- KSA Flag (SVG) -->
+            <svg width="18" height="12" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg">
+              <rect width="3" height="2" fill="#006c35"></rect>
+              <path d="M2.5 0.8h-2" stroke="#fff" stroke-width="0.08" />
+              <circle cx="1.5" cy="1.1" r="0.03" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="dial">+966</span>
+        </div>
+        <input id="phone" inputmode="numeric" autocomplete="tel" placeholder="5XXXXXXXX"
+               maxlength="9" aria-describedby="phoneHelp" required />
+      </div>
+      <div id="phoneHelp" class="help">المقدمة +966 ثابتة — اكتب 9 أرقام تبدأ بـ 5</div>
+
+      <button type="submit" class="btn primary">إرسال رمز التحقق</button>
+      <button type="button" id="altLogin" class="btn text">الدخول بالبريد لاحقًا</button>
+    </form>
+
+    <footer class="footer">
+      <p>بالدخول، فإنك توافق على <a href="#" tabindex="0">الشروط</a> و<a href="#" tabindex="0">الخصوصية</a>.</p>
+    </footer>
+  </main>
+
+  <!-- Mock OTP Screen (optional / placeholder) -->
+  <section id="otp" class="otp hidden" aria-live="polite">
+    <div class="card otp-card">
+      <h3>أدخل رمز التحقق</h3>
+      <p id="otpInfo" class="muted">تم إرسال الرمز إلى <span id="phoneDisplay"></span></p>
+      <div class="otp-box">
+        <input class="otp-digit" maxlength="1" inputmode="numeric" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" />
+        <input class="otp-digit" maxlength="1" inputmode="numeric" />
+      </div>
+      <button id="verifyBtn" class="btn primary">تحقق</button>
+      <button id="backBtn" class="btn text">رجوع</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
